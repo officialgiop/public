@@ -999,6 +999,23 @@ mark.cw:hover,mark.cw:focus-visible{outline:2px solid var(--g900);outline-offset
 .tright .tcode2{height:calc(64px * var(--ts,1));min-width:calc(64px * var(--ts,1))}
 
 /* ---------- roadmap for the cities (also printed to PDF) ---------- */
+.w3-pts{margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.w3-pts li{position:relative;padding-left:22px;color:#e8eeec;font-size:16px;line-height:1.45}.w3-pts li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--lime)}
+.w3-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.w3-task{padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}.w3-task header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.w3-task h3{margin:0;font-size:18px;font-weight:800;color:var(--g800);flex:1 1 220px}.w3-task h4{margin:2px 0 0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.w3-tid{padding:3px 10px;border-radius:8px;background:var(--g800);color:#fff;font-weight:800;font-size:15px}.w3-per{font-size:13px;font-weight:700;color:var(--ink2)}.w3-goal{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+.w3-who{display:flex;flex-direction:column;gap:6px;font-size:14px}.w3-who b{display:inline-block;min-width:92px;color:var(--ink)}.w3-who em{display:inline-block;font-style:normal;margin:2px 4px 2px 0;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:13px}.w3-who em.w3-lead{background:var(--lime);border-color:var(--lime);color:var(--g900);font-weight:800}
+.w3-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.w3-items li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:10px 12px;border-radius:10px;border:1px solid #e6e9e8;background:#fafcfb}
+.w3-it{font-size:14px;line-height:1.4}.w3-sub{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}.w3-dt{grid-column:2;font-size:13px;font-weight:700}.w3-items .w3-st{grid-column:2;justify-self:start}
+@media (max-width:1000px){.w3-tasks>*{min-width:0}.w3-tasks,.w3-pts{grid-template-columns:minmax(0,1fr)}}
+.w3-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.w3-tile{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid var(--line2)}
+.w3-tile strong{font-size:32px;line-height:1.1;font-weight:800;color:var(--g800)}.w3-tile span{font-size:14px;color:var(--ink2)}.w3-tile.warn strong{color:#a0521a}
+.w3-h{margin:0 0 10px;font-size:24px;font-weight:800;color:var(--g800)}
+.w3-id{display:inline-block;padding:3px 9px;border-radius:8px;font-weight:800;font-size:14px;white-space:nowrap}.w3-id.dl{background:var(--g800);color:#fff}.w3-id.ms{background:var(--lime);color:var(--g900)}
+.w3-ms{background:rgba(219,242,124,.14)}.w3-m,.w3-d{white-space:nowrap;font-weight:700}
+.w3-st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid var(--line2);background:#fff;color:var(--ink2)}
+.w3-st.w3-soon{background:#fff3d6;border-color:#e4c26b;color:#6b4a00}.w3-st.w3-past{background:#ece9e4;color:#4a4540}.w3-st.w3-done{background:#dff3e4;border-color:#8cc99b;color:#14532d}
+@media (max-width:800px){.w3-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rm-sec{display:flex;flex-direction:column;gap:14px}
 .rm-sec>h2{margin:0;font-size:30px;font-weight:800;color:var(--g800)}
 .rm-lead{margin:0;font-size:17px;line-height:1.6;color:var(--ink2);max-width:880px}
@@ -1215,6 +1232,8 @@ mark.cw:hover,mark.cw:focus-visible{outline:2px solid var(--g900);outline-offset
 <script src="config/comic.js"></script>
 <!-- Editable roadmap for the cities (what / how / when): see config/roadmap.js -->
 <script src="config/roadmap.js"></script>
+<!-- Editable WP3 deadlines (deliverables and milestones): see config/wp3.js -->
+<script src="config/wp3.js"></script>
 <script>
 /* Urban-Flow Toolbox Portal – standalone interactive mockup.
    Sample data only. Content based on D3.1 v1 (Chapter 4), Grant Agreement 101239472 and the Urban-Flow GitHub catalogue.
@@ -1609,13 +1628,14 @@ var FOOT = function () {
 
 /* ---------- routing (hash) ---------- */
 function toHash() {
-  var h = S.view === 'roadmap' ? '#/roadmap' : S.view === 'comic' ? '#/comic/' + ((S.cch || 0) + 1) + '/' + ((S.cpn || 0) + 1) : S.view === 'tour' ? '#/tour/' + ((S.tour || 0) + 1) : S.view === 'journey' ? '#/journey' : S.view === 'tools' ? '#/tools' : S.view === 'story' ? (S.story ? storyHash() : '#/stories') : S.view === 'tool' || S.view === 'denied' ? '#/module/' + S.toolId : S.view === 'arch' ? '#/architecture' + (S.focus ? '/focus' : '') + (S.sel ? '/' + S.sel : '') : '#/';
+  var h = S.view === 'wp3' ? '#/wp3' : S.view === 'roadmap' ? '#/roadmap' : S.view === 'comic' ? '#/comic/' + ((S.cch || 0) + 1) + '/' + ((S.cpn || 0) + 1) : S.view === 'tour' ? '#/tour/' + ((S.tour || 0) + 1) : S.view === 'journey' ? '#/journey' : S.view === 'tools' ? '#/tools' : S.view === 'story' ? (S.story ? storyHash() : '#/stories') : S.view === 'tool' || S.view === 'denied' ? '#/module/' + S.toolId : S.view === 'arch' ? '#/architecture' + (S.focus ? '/focus' : '') + (S.sel ? '/' + S.sel : '') : '#/';
   if (location.hash !== h) { try { history.pushState(null, '', h); } catch (e) { location.hash = h; } }
 }
 function fromHash() {
   var h = location.hash.replace(/^#\/?/, '').split('/');
   S.focus = false; S.tsel = null;
   if (h[0] === 'module' && D.byId[h[1]] && !D.byId[h[1]].ext) { S.view = allowed(h[1]) ? 'tool' : 'denied'; S.toolId = h[1]; S.sel = null; }
+  else if (h[0] === 'wp3') { S.view = 'wp3'; S.toolId = null; S.sel = null; }
   else if (h[0] === 'roadmap') { S.view = 'roadmap'; S.toolId = null; S.sel = null; }
   else if (h[0] === 'comic') { S.view = 'comic'; S.cch = Math.max(0, (parseInt(h[1], 10) || 1) - 1); S.cpn = Math.max(0, (parseInt(h[2], 10) || 1) - 1); if (UC) { S.cch = Math.min(S.cch, UC.chapters.length - 1); S.cpn = Math.min(S.cpn, UC.chapters[S.cch].panels.length - 1); } S.toolId = null; S.sel = null; }
   else if (h[0] === 'tour') { S.view = 'tour'; S.tour = Math.max(0, (parseInt(h[1], 10) || 1) - 1); S.toolId = null; S.sel = null; }
@@ -1629,6 +1649,7 @@ function fromHash() {
 }
 function nav(id) {
   S.focus = false; S.tsel = null; S.ddopen = false;
+  if (id === 'wp3') { set({ view: 'wp3', toolId: null, sel: null, menu: false }); toHash(); window.scrollTo(0, 0); return; }
   if (id === 'roadmap') { set({ view: 'roadmap', toolId: null, sel: null, menu: false }); toHash(); window.scrollTo(0, 0); return; }
   if (id === 'comic') { set({ view: 'comic', toolId: null, sel: null, menu: false }); toHash(); window.scrollTo(0, 0); return; }
   if (id === 'tour') { set({ view: 'tour', toolId: null, sel: null, menu: false }); toHash(); window.scrollTo(0, 0); return; }
@@ -1672,6 +1693,7 @@ var SI = (function () {
     plug: s('<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>'),
     list: s('<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>'),
     shield: s('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    cal: s('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
     route: s('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>'),
     chev: '<svg class="schev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     full: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>',
@@ -1701,6 +1723,7 @@ function sideNav() {
     { view: 'roadmap', icon: 'route', label: 'Roadmap for the cities' },
     { view: 'arch', icon: 'arch', label: 'Reference Architecture' },
     { view: 'tools', icon: 'list', label: 'Tools & partners' },
+    { view: 'wp3', icon: 'cal', label: 'WP3' },
     { id: 'authz', icon: 'shield', label: 'Access & roles' }
   ];
 }
@@ -3107,12 +3130,55 @@ function vRoadmap() {
     '</div>';
 }
 
+/* ---------- WP3 deadlines (content from config/wp3.js) ---------- */
+var W3 = window.UF_WP3 || null;
+function w3Date(m) { var p = W3.start.split('-'); var y = +p[0], mo = +p[1] - 1 + m; return new Date(Date.UTC(y + Math.floor(mo / 12), mo % 12, 0)); }
+function w3Fmt(d) { return d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+function w3State(x) {
+  if (x.status) return { k: 'done', t: x.status, days: null };
+  var now = new Date(), t0 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()), days = Math.round((w3Date(x.month).getTime() - t0) / 86400000);
+  return days < 0 ? { k: 'past', t: 'Due date passed', days: days } : days <= (W3.soonDays || 60) ? { k: 'soon', t: 'Due in ' + days + ' day' + (days === 1 ? '' : 's'), days: days } : { k: 'up', t: 'Upcoming', days: days };
+}
+function vWp3() {
+  if (!W3) return '<div role="alert" class="note">The WP3 page is not configured: config/wp3.js was not loaded.</div>';
+  var TY = { R: 'Report', DEM: 'Demonstrator' }, LV = { PU: 'Public', SEN: 'Sensitive' }, O = W3.objectives;
+  var byId = {}; W3.deliverables.forEach(function (x) { x.kind = 'Deliverable'; byId[x.id] = x; }); W3.milestones.forEach(function (x) { x.kind = 'Milestone'; byId[x.id] = x; });
+  var all = W3.deliverables.concat(W3.milestones);
+  all.sort(function (a, b) { return a.month - b.month || (a.kind === b.kind ? 0 : a.kind === 'Milestone' ? 1 : -1) || a.id.localeCompare(b.id, undefined, { numeric: true }); });
+  var pend = all.filter(function (x) { var k = w3State(x).k; return k === 'soon' || k === 'up'; });
+  var nxt = pend[0], over = all.filter(function (x) { return w3State(x).k === 'past'; }).length;
+  function chip(x) { var st = w3State(x); return '<span class="w3-st w3-' + st.k + '">' + esc(st.t) + '</span>'; }
+  function meta(x) { return ' <span class="w3-sub">' + (x.kind === 'Milestone' ? 'Milestone' : esc(TY[x.type] || x.type) + ' · ' + esc(LV[x.level] || x.level)) + ' · lead ' + esc(x.lead) + '</span>'; }
+  var tasks = W3.tasks.map(function (t) {
+    var its = t.items.map(function (id) { return byId[id]; }).filter(Boolean).sort(function (a, b) { return a.month - b.month; });
+    var li = its.map(function (x) { return '<li><span class="w3-id ' + (x.kind === 'Milestone' ? 'ms' : 'dl') + '">' + esc(x.id) + '</span><span class="w3-it"><strong>' + esc(x.name) + '</strong>' + meta(x) + '</span><span class="w3-dt">M' + x.month + ' · ' + esc(w3Fmt(w3Date(x.month))) + '</span>' + chip(x) + '</li>'; }).join('');
+    return '<article class="card w3-task"><header><span class="w3-tid">' + esc(t.id) + '</span><h3>' + esc(t.name) + '</h3><span class="w3-per">M' + t.from + '–M' + t.to + '</span></header>' +
+      '<p class="w3-goal">' + esc(t.goal) + '</p><div class="w3-who"><span><b>Lead</b> <em class="w3-lead">' + esc(t.lead) + '</em></span><span><b>Participants</b> ' + t.participants.map(function (p) { return '<em>' + esc(p) + '</em>'; }).join('') + '</span></div>' +
+      '<h4>Linked deliverables and milestones</h4><ul class="w3-items">' + li + '</ul></article>';
+  }).join('');
+  var rows = all.map(function (x) {
+    var ms = x.kind === 'Milestone';
+    return '<tr class="' + (ms ? 'w3-ms' : '') + '"><th scope="row"><span class="w3-id ' + (ms ? 'ms' : 'dl') + '">' + esc(x.id) + '</span></th><td><strong>' + esc(x.name) + '</strong><div class="small">' + esc(ms ? 'Verified by: ' + x.verify : x.desc) + '</div></td>' +
+      '<td>' + (ms ? 'Milestone' : esc(TY[x.type] || x.type) + ' · ' + esc(LV[x.level] || x.level)) + '</td><td>' + esc(x.lead) + '</td><td class="w3-m">M' + x.month + '</td><td class="w3-d">' + esc(w3Fmt(w3Date(x.month))) + '</td><td>' + chip(x) + '</td></tr>';
+  }).join('');
+  return '<div class="stack" style="gap:24px">' +
+    '<header class="phead"><div class="ph-l"><h1>' + esc(W3.title) + '</h1><p class="lead" style="margin:6px 0 0">' + esc(W3.subtitle) + '</p></div>' +
+    '<nav class="pcrumb" aria-label="Breadcrumb"><button type="button" data-act="nav" data-arg="home">Home</button><span aria-hidden="true">›</span><span aria-current="page">' + esc(W3.title) + '</span></nav></header>' +
+    '<section class="rm-goal" aria-labelledby="w3-o"><p class="eyebrow">WP3 · ' + W3.tasks.length + ' tasks · M1–M42</p><h2 id="w3-o">' + esc(O.title) + '</h2><p>' + esc(O.text) + '</p><ul class="w3-pts">' + O.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></section>' +
+    '<div class="w3-tiles"><div class="w3-tile"><strong>' + W3.deliverables.length + '</strong><span>Deliverables</span></div><div class="w3-tile"><strong>' + W3.milestones.length + '</strong><span>Milestones</span></div>' +
+    '<div class="w3-tile"><strong>' + (nxt ? 'M' + nxt.month : '–') + '</strong><span>Next: ' + (nxt ? esc(nxt.id) + ' · ' + esc(w3Fmt(w3Date(nxt.month))) : 'none') + '</span></div>' +
+    '<div class="w3-tile' + (over ? ' warn' : '') + '"><strong>' + over + '</strong><span>Past the due date</span></div></div>' +
+    '<section aria-labelledby="w3-t"><h2 id="w3-t" class="w3-h">Tasks: objectives, lead and participants</h2><div class="w3-tasks">' + tasks + '</div></section>' +
+    '<section aria-labelledby="w3-h"><h2 id="w3-h" class="w3-h">All deliverables and milestones, by due date</h2><div class="tbl2 card"><table><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Lead</th><th scope="col">Month</th><th scope="col">Due date</th><th scope="col">Status</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+    '<p class="small">' + (W3.notes || []).map(esc).join(' ') + ' Source: ' + esc(W3.source) + '</p></div>';
+}
+
 var rmWasOpen = null;
 window.addEventListener('beforeprint', function () { rmWasOpen = []; Array.prototype.forEach.call(document.querySelectorAll('.rm-vc'), function (d) { rmWasOpen.push(d.open); d.open = true; }); });
 window.addEventListener('afterprint', function () { if (!rmWasOpen) return; Array.prototype.forEach.call(document.querySelectorAll('.rm-vc'), function (d, i) { d.open = !!rmWasOpen[i]; }); rmWasOpen = null; });
 function render() {
   if (!S.role) { app.innerHTML = vLogin(); document.title = 'Sign in · Urban-Flow Toolbox (mockup)'; return; }
-  var body = S.view === 'roadmap' ? vRoadmap() : S.view === 'comic' ? vComic() : S.view === 'tour' ? vTour() : S.view === 'journey' ? vJourney() : S.view === 'tools' ? vToolsDir() : S.view === 'story' ? vStory() : S.view === 'tool' ? vTool() : S.view === 'denied' ? vDenied() : S.view === 'arch' ? vArch() : vHome();
+  var body = S.view === 'wp3' ? vWp3() : S.view === 'roadmap' ? vRoadmap() : S.view === 'comic' ? vComic() : S.view === 'tour' ? vTour() : S.view === 'journey' ? vJourney() : S.view === 'tools' ? vToolsDir() : S.view === 'story' ? vStory() : S.view === 'tool' ? vTool() : S.view === 'denied' ? vDenied() : S.view === 'arch' ? vArch() : vHome();
   var warn = CFG_ERR.length && (S.view === 'arch' || S.view === 'home') ? '<div role="alert" style="margin-bottom:18px;padding:14px 16px;border-radius:12px;background:#fbefd6;color:#5a3100;border:1px solid #e9c98a"><strong>Configuration issues (config/architecture-tools.js)</strong><ul style="margin:6px 0 0;padding-left:18px">' + CFG_ERR.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul></div>' : '';
   if (S.view === 'arch' && S.focus) {
     app.innerHTML = '<nav class="focusbar" aria-label="Focus view controls"><button type="button" class="fbtn" data-act="focus" title="Back to the normal view (Esc)">' + SI.full + '<span>Normal view</span></button><button type="button" class="fbtn lime" data-act="nav" data-arg="home" title="Go to the Toolbox home">' + SI.home + '<span>Toolbox home</span></button></nav><main class="focusmain">' + warn + body + '</main>' + (S.sel && !isMpBlock(S.sel) ? vPanel() : '') + (S.layerInfo ? vLayerModal() : '') + (S.tsel ? vToolModal() : '') + (S.video ? vVideo() : '');
@@ -3123,7 +3189,7 @@ function render() {
   if (S.view === 'story') ANIM_CH = S.story + Math.min(S.ch, 999);
   if (S.view === 'tour') { fitMap(app.querySelector('.tleft')); fitText(app.querySelector('.tright')); requestAnimationFrame(drawTourLinks); }
   if (S.view === 'comic') { fitMap(app.querySelector('.carch')); requestAnimationFrame(drawComicLinks); }
-  document.title = (S.view === 'roadmap' ? 'Roadmap for the cities · ' : '') + (S.view === 'comic' ? 'Valdarena – the story · ' : '') + (S.view === 'tour' ? 'Use case: Valdarena · ' : '') + (S.view === 'journey' ? 'Municipality user journey · ' : '') + (S.view === 'tools' ? 'Tools & partners · ' : '') + (S.view === 'story' ? (S.story ? 'Use case: ' + (storyById(S.story) || {}).city + ' · ' : 'Use cases · ') : '') + (S.view === 'tool' ? D.byId[S.toolId].n + ' · ' : S.view === 'arch' ? 'Architecture · ' : '') + 'Urban-Flow Toolbox (mockup)';
+  document.title = (S.view === 'wp3' ? 'WP3 deadlines · ' : '') + (S.view === 'roadmap' ? 'Roadmap for the cities · ' : '') + (S.view === 'comic' ? 'Valdarena – the story · ' : '') + (S.view === 'tour' ? 'Use case: Valdarena · ' : '') + (S.view === 'journey' ? 'Municipality user journey · ' : '') + (S.view === 'tools' ? 'Tools & partners · ' : '') + (S.view === 'story' ? (S.story ? 'Use case: ' + (storyById(S.story) || {}).city + ' · ' : 'Use cases · ') : '') + (S.view === 'tool' ? D.byId[S.toolId].n + ' · ' : S.view === 'arch' ? 'Architecture · ' : '') + 'Urban-Flow Toolbox (mockup)';
 }
 
 /* ---------- events ---------- */

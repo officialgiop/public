@@ -7,6 +7,7 @@ A clickable mockup of the future Urban-Flow Local Digital Twin Toolbox portal.
 - **Marketplace:** the Analyse · Simulate · Forecast layer, shown as one row per domain (Climate resilience, Energy, Space & infrastructures, EV charging infra, CCAV fleet, with the colours of the WP6 slide) with the 19 pilot tools directly under their domain. Click a tool for partner, cities, WP/task, GitHub links and, where available, its demo video.
 - **Tools & partners:** the list of all tools with the partner that develops them and a domain tag. The 19 Marketplace tools come first, then the other tools; tools not developed by a project partner carry an "External tool" label. Filters by Tool, Partner and Domain (with a Marketplace option), plus free-text search. Click a tool for its details and demo video.
 - **Valdarena (Urban-Flow Use Case):** a fictional use case told as a comic for non-technical audiences (`#/comic`), reachable from the "Urban-Flow Use Case" button in the header and from the left menu. Characters and speech bubbles, highlighted words that light up the matching parts of a simplified "city platform" map, and a Play button (or the ← → keys) that advances panel by panel.
+- **WP3 deadlines:** a page (`#/wp3`, "WP3" in the left menu under Platform, after Tools & partners) with the WP3 general objectives, the six tasks (T3.1–T3.6) with lead, participants and goal, their linked deliverables and milestones, and a table of all deadlines by date with a status calculated from today's date. Data from the Grant Agreement; all content is in `config/wp3.js`.
 - **Roadmap for the cities:** a page for the municipalities of the pilot cities (`#/roadmap`, "Roadmap" in the header and in the left menu). It explains in simple English what the Toolbox is, the goal (one Toolbox in each city by April 2028, M28), the four steps with a timeline (what the city does, what it does not have to do, who helps), a screenshot of the Toolbox and the key dates. The ready-made A4 PDF summary (all timeline items open) is `assets/Urban-Flow_Roadmap_for_the_cities.pdf`.
 - **Reference Architecture:** the Urban-Flow reference architecture with every block clickable (summary, D3.1 reference, partner, GitHub links, "open module"). Tool cards show a "Watch video" button for the tools with a demo (Decidim, KPI Manager, Idra, GeoCacher).
 
@@ -69,6 +70,10 @@ Only `"name"` is required; leave out the fields you do not need.
 The `"id"` must be new (lowercase, no spaces). The `"domain"` must be one of: Climate Resilience / Adaptation, Energy Communities, Space & Infrastructures, EV Charging Infrastructure, CCAV Fleet.
 
 **If something is wrong** (unknown block id, JSON error, missing file), the Home and Architecture pages show a yellow **Configuration issues** box that says what to fix.
+
+## Editing the WP3 deadlines (no coding needed)
+
+Edit **`config/wp3.js`** (plain JSON after `window.UF_WP3 =`; the comment at the top lists every field). Change a due month with `month` (M1 = January 2026), add `"status": "Submitted"` to a deliverable or milestone to override the automatic status, and link items to tasks with `items`. Reload with Cmd+Shift+R.
 
 ## Editing the Roadmap for the cities (no coding needed)
 
