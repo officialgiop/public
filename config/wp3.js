@@ -37,6 +37,7 @@ window.UF_WP3 = {
   "deliverables": [
     {
       "id": "D3.1",
+      "status": "Submitted on time",
       "name": "URBAN-FLOW platform specifications - V1",
       "lead": "ENG",
       "type": "R",
