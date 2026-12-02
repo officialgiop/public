@@ -124,10 +124,10 @@ window.UF_ROADMAP = {
   ],
   "tools": {
     "title": "Which tools will be in your Toolbox?",
-    "lead": "The Toolbox brings together 26 tools. They are a mix of three kinds: system tools, tools chosen at the General Assembly in Florence, and tools that must be tested to meet the Grant Agreement.",
+    "lead": "The Toolbox brings together 28 tools. They are a mix of three kinds: system tools, tools chosen at the General Assembly in Florence, and tools that must be tested to meet the Grant Agreement.",
     "groups": [
       { "id": "system", "n": 9, "t": "System tools", "d": "The architecture needs them. Without them the Toolbox could not work. They are the same for every city." },
-      { "id": "chosen", "n": 17, "t": "Marketplace tools", "d": "Tools the cities asked for at the General Assembly in Florence (28–29 October 2026), plus tools to test, because the Grant Agreement says every tool must be tested at least once." }
+      { "id": "chosen", "n": 19, "t": "Marketplace tools", "d": "Tools the cities asked for at the General Assembly in Florence (28–29 October 2026), plus tools to test, because the Grant Agreement says every tool must be tested at least once." }
     ],
     "after": "After the testing window you choose again: only the tools that met your expectations go to your own Toolbox. The system tools are always part of it.",
     "systemTitle": "The 9 system tools (same in every city)",
@@ -142,7 +142,7 @@ window.UF_ROADMAP = {
       { "n": "Chimera and Data Mashup Editor", "p": "CEFRIEL, ENG", "d": "Prepares and harmonises incoming data." },
       { "n": "Minimal Interoperability Mechanisms (MIMs)", "p": "OASC", "d": "Common rules, so that systems can talk to each other." }
     ],
-    "marketTitle": "The 17 Marketplace tools",
+    "marketTitle": "The 19 Marketplace tools",
     "marketNote": "How many of these tools each city will test is not decided yet. We will agree it together with each city."
   },
   "datesTitle": "Key dates for the cities",

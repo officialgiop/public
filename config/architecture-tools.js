@@ -464,7 +464,7 @@ window.UF_CONFIG = {
           "name": "Kentyou Eye – Urban hypervisor visualisation",
           "partner": "Kentyou",
           "reference": "GA §1.2.1.3",
-          "description": "Urban hypervisor to visualise urban data, provide forecasts and decision support for municipal actors, with dedicated analytics for the pilots.",
+          "description": "Main Kentyou tool: it provides the connectivity to the DataHub and the data visualisation (urban hypervisor, forecasts and decision support for municipal actors). It can be configured to support any of the vertical tools: Climate Impact Monitoring & Urban Heat Island Mitigation, Mobility Hypervisor, AI for Soft Mobility Placement.",
           "cities": [
             "All"
           ],
@@ -472,8 +472,8 @@ window.UF_CONFIG = {
           "tasks": "T3.5",
           "repositories": [
             {
-              "label": "kentyou-eye (listed in the catalogue, not yet public)",
-              "url": "https://github.com/Urban-Flow-Organization/kentyou-eye"
+              "label": "kentyou-eye",
+              "url": "https://github.com/Urban-Flow-Organization/kentyou-eye#kentyou-eye"
             }
           ]
         }
@@ -631,6 +631,22 @@ window.UF_CONFIG = {
           "wp": "WP3, WP4",
           "tasks": "T3.5, T4.1",
           "repositories": []
+        },
+        {
+          "name": "Kentyou Eye – Climate Impact Monitoring & Urban Heat Island Mitigation",
+          "shortName": "Climate Impact Monitoring",
+          "order": 4,
+          "partner": "Kentyou",
+          "description": "Vertical tool of Kentyou Eye for climate impact monitoring and urban heat island mitigation.",
+          "cities": [
+            "All"
+          ],
+          "repositories": [
+            {
+              "label": "kentyou-eye · Climate Impact Monitoring & Urban Heat Island Mitigation",
+              "url": "https://github.com/Urban-Flow-Organization/kentyou-eye#climate-impact-monitoring--urban-heat-island-mitigation"
+            }
+          ]
         }
       ]
     },
@@ -867,7 +883,7 @@ window.UF_CONFIG = {
         },
         {
           "name": "Kentyou Eye – Mobility Hypervisor (traffic management)",
-          "shortName": "Kentyou Eye",
+          "shortName": "Mobility Hypervisor",
           "order": 7,
           "partner": "Kentyou",
           "reference": "D3.1 §4.3.10.3",
@@ -879,8 +895,8 @@ window.UF_CONFIG = {
           "tasks": "T4.4",
           "repositories": [
             {
-              "label": "kentyou-eye (listed in the catalogue, not yet public)",
-              "url": "https://github.com/Urban-Flow-Organization/kentyou-eye"
+              "label": "kentyou-eye · Mobility Hypervisor",
+              "url": "https://github.com/Urban-Flow-Organization/kentyou-eye#mobility-hypervisor"
             }
           ]
         }
@@ -926,6 +942,22 @@ window.UF_CONFIG = {
           "wp": "WP5",
           "tasks": "T5.3",
           "repositories": []
+        },
+        {
+          "name": "Kentyou Eye – AI for Soft Mobility Placement",
+          "shortName": "AI for Soft Mobility",
+          "order": 3,
+          "partner": "Kentyou",
+          "description": "Vertical tool of Kentyou Eye for the placement of soft mobility services (AI-based).",
+          "cities": [
+            "All"
+          ],
+          "repositories": [
+            {
+              "label": "kentyou-eye · AI for Soft Mobility Placement",
+              "url": "https://github.com/Urban-Flow-Organization/kentyou-eye#ai-for-soft-mobility-placement"
+            }
+          ]
         }
       ]
     },
@@ -1875,6 +1907,28 @@ window.UF_CONFIG = {
     },
     {
       "tool": "Kentyou Eye (Urban hypervisor visualization)",
+      "partner": "KENT",
+      "primaryCity": "All",
+      "group": "Marketplace",
+      "cities": [
+        "Florence",
+        "Valencia",
+        "Tampere"
+      ]
+    },
+    {
+      "tool": "Climate Impact Monitoring & Urban Heat Island Mitigation (Kentyou Eye vertical)",
+      "partner": "KENT",
+      "primaryCity": "All",
+      "group": "Marketplace",
+      "cities": [
+        "Florence",
+        "Valencia",
+        "Tampere"
+      ]
+    },
+    {
+      "tool": "AI for Soft Mobility Placement (Kentyou Eye vertical)",
       "partner": "KENT",
       "primaryCity": "All",
       "group": "Marketplace",
